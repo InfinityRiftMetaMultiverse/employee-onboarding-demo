@@ -1,77 +1,42 @@
-# New hire setup without the checklist
+# New hire setup
 
-A new hire means a dozen small tasks across HR, IT and the manager, and one is always missed. This build starts them all from one form and flags what could hold up day one.
+**Infinity Rift**  ·  New hire setup without the checklist
 
-**What it changes:** New hires start with accounts, paperwork and training ready.
+[Interactive demo](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/employee-onboarding) &nbsp; · &nbsp; [Walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/employee-onboarding#v) &nbsp; · &nbsp; [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
 
-**[Run it or watch the walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/employee-onboarding)** · [All projects](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
+![Days until start at the default setting](docs/preview.png)
 
-## What this repo is
+Find the hires who need attention before their first day.
 
-A sample build that shows how I would approach the problem. It is not client work.
+## Try a decision
 
-- **Real here:** the decision rules in `rules.js`, the tests, and the page that runs them.
-- **Simulated here:** the cloud services, the AI model scores and all the data. Nothing is sent anywhere.
+Set **Alert a person when the start date is within** to **1 days**, then **14 days**. Follow **N-161** in the results.
 
-## How it works
+| Setting | Decision | Reason |
+|---|---|---|
+| 1 days | Accounts, laptop and training all started | 12 days is enough time |
+| 14 days | Setup started, IT alerted | Starts in 12 days, inside the 14 day window |
 
-```mermaid
-flowchart LR
-  S0["HR sends the form"] --> S1
-  S1["Check the papers"] --> S2
-  S2["Create accounts"] --> S3
-  S3["Order equipment"] --> S4
-  S4["Assign training"] --> S5
-  S5["Confirm day one"]
-  S5 --> D{Decision}
-  D --> Done
-  D --> Person["Needs a person"]
-  D --> Stopped
+## Publication history
+
+Published as a public recreation during the week of December 14, 2026. The commit history starts with this portfolio release. This example isolates a workflow pattern from private work. The public scenario and records are illustrative. To respect client NDAs, original repositories, identities, operational records and credentials stay private.
+
+This edition runs JavaScript rules on synthetic records. Model scores and third-party responses are fixtures. No client account or live integration is required.
+
+## Run locally
+
+Open [index.html](index.html) in a browser. Use Node.js 20 or later for the tests. No dependencies or API keys are required.
+
+```sh
+npm test
+node -e "console.table(require('./rules.js').run())"
 ```
 
-Every item ends in one of three ways: done, needs a person, or stopped. Each decision comes with a reason.
+## Engineering guide
 
-## Sample results
+- [Architecture, workflow and integration boundaries](docs/architecture.md)
+- [Input samples, outputs and parameter contract](docs/contract.md)
+- [Verification matrix and release checklist](docs/verification.md)
+- [Confidentiality and security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Release history](CHANGELOG.md)
 
-With "Alert a person when the start date is within" set to 5 days:
-
-| Item | Input | Result | What happens | Why |
-|---|---|---|---|---|
-| N-161 | Sales hire, starts in 12 days, papers signed | Done | Accounts, laptop and training all started | 12 days is enough time |
-| N-162 | Office hire, starts in 3 days, papers signed | Needs a person | Setup started, IT alerted | Starts in 3 days, inside the 5 day window |
-| N-163 | Service hire, starts in 10 days, tax form missing | Needs a person | Reminder sent, accounts on hold | No system access until the papers are complete |
-| N-164 | Contractor form asks for administrator access | Stopped | Administrator access refused | Extra access needs its own request and approval |
-| N-165 | The sales hire form sent a second time | Done | Ignored as a duplicate | Accounts already exist for this hire |
-
-Move the slider on the page and the results change.
-
-## Rules it never breaks
-
-- No papers, no access
-- Administrator rights are never automatic
-- One form creates one set of accounts
-
-## Run it
-
-```bash
-npm test      # checks every decision, needs Node 20 or newer, nothing to install
-npm start     # opens the page on a local server
-```
-
-You can also open `index.html` directly.
-
-## Files
-
-| File | What it holds |
-|---|---|
-| `rules.js` | Sample data and the `decide` function |
-| `rules.test.js` | One test per decision, plus one for the slider |
-| `index.html` | The interactive page |
-
-## In production
-
-The full version would use Power Automate, Microsoft Forms, SharePoint, Entra ID, Teams, Outlook. The rules sit between the AI step and any action, so the model suggests and plain code decides.
-
----
-
-Ethan Paulson · [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ethan-paulson-mba/) · ethan@infinityrift.com
+Built by [Ethan Paulson, MBA](https://www.linkedin.com/in/ethan-paulson-mba/) · [Infinity Rift](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
