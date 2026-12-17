@@ -1,0 +1,13 @@
+{
+  "name": "employee-onboarding-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "New hire setup without the checklist",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
